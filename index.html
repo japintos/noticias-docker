@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Configuración básica del documento HTML5 -->
+    <meta charset="UTF-8">
+    <!-- Viewport para diseño responsivo en dispositivos móviles -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título que aparece en la pestaña del navegador -->
+    <title>WEXPERT News - Portal de Noticias</title>
+    <!-- Favicon personalizado con la letra "W" en azul -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%231e3a8a'/><text x='16' y='22' font-family='Arial' font-size='18' font-weight='bold' text-anchor='middle' fill='white'>W</text></svg>">
+    
+    <!-- Preconexión a Google Fonts para optimizar la carga -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Fuentes principales: Inter (sans-serif) y Playfair Display (serif) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Nuestro archivo CSS personalizado -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Header principal del sitio -->
+    <header class="main-header">
+        <div class="header-container">
+            <!-- Barra superior con información de fecha y clima -->
+            <div class="header-top">
+                <div class="header-info">
+                    <!-- Información de fecha actual (se llena con JavaScript) -->
+                    <span class="date-info">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span id="current-date"></span>
+                    </span>
+                    <!-- Información del clima (estática) -->
+                    <span class="weather-info">
+                        <i class="fas fa-sun"></i>
+                        <span>Posadas, Misiones 28°C</span>
+                    </span>
+                </div>
+            </div>
+            <!-- Barra principal del header con logo y acciones -->
+            <div class="header-main">
+                <!-- Sección del logo y título -->
+                <div class="logo-section">
+                    <h1 class="portal-title">WEBXPERT News</h1>
+                    <p class="portal-subtitle">Información confiable y actualizada</p>
+                </div>
+                <!-- Botones de acción del header -->
+                <div class="header-actions">
+                    <!-- Botón de búsqueda (funcionalidad futura) -->
+                    <button class="search-btn" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <!-- Enlace para agregar nuevas noticias -->
+                    <a href="/cargar-noti.html" class="btn btn-primary">
+                        <i class="fas fa-plus"></i>
+                        Agregar Noticia
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido principal de la página -->
+    <main class="main-content">
+        <!-- Sección donde se muestran las noticias -->
+        <section class="news-section">
+            <div class="news-container">
+                <!-- Contenedor donde se cargarán dinámicamente las noticias -->
+                <div id="contenedorNoticias" class="news-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer del sitio -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <!-- Contenido principal del footer -->
+            <div class="footer-content">
+                <!-- Sección de marca/información del proyecto -->
+                <div class="footer-brand">
+                    <h3 class="footer-title">WEXPERT News</h3>
+                    <p class="footer-description">
+                        Portal de noticias desarrollado por el equipo de WEXPERT, 
+                        para TP de Programación Web y de DOCKER.
+                    </p>
+                </div>
+                <!-- Sección de información de desarrolladores y contacto -->
+                <div class="footer-info">
+                    <!-- Información de los desarrolladores -->
+                    <div class="developers-info">
+                        <div class="developer">
+                            <i class="fas fa-user-tie"></i>
+                            <span>Agustín Burgos</span>
+                        </div>
+                        <div class="developer">
+                            <i class="fas fa-user-tie"></i>
+                            <!-- Enlace al portfolio de Julio Pintos -->
+                            <p><a href="https://japintos.github.io/porfolio1/" target="_blank" class="contact-link"> Julio Pintos</a></p>
+                        </div>
+                    </div>
+                    <!-- Información de contacto -->
+                    <div class="contact-info">
+                        <!-- Enlace al sitio web de WEXPERT -->
+                        <p><a href="https://www.webxpert.com.ar" target="_blank" class="contact-link"><i class="fas fa-globe"></i> www.webxpert.com</a></p>
+                        <!-- Ubicación de la empresa -->
+                        <p><i class="fas fa-map-marker-alt"></i> Posadas, Misiones</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Barra inferior del footer con copyright -->
+            <div class="footer-bottom">
+                <p>&copy; 2025 WEXPERT News. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // ========================================
+        // FUNCIÓN PARA MOSTRAR LA FECHA ACTUAL
+        // ========================================
+        // Esta función obtiene la fecha actual del sistema y la formatea en español
+        function mostrarFechaActual() {
+            // Crear un objeto Date con la fecha y hora actual
+            const fecha = new Date();
+            
+            // Configurar las opciones de formato para mostrar la fecha en español
+            const opciones = { 
+                weekday: 'long',    // Día de la semana completo (lunes, martes, etc.)
+                year: 'numeric',    // Año en formato numérico (2025)
+                month: 'long',      // Mes completo (enero, febrero, etc.)
+                day: 'numeric'      // Día del mes (1, 2, 3, etc.)
+            };
+            
+            // Formatear la fecha usando el locale español
+            const fechaFormateada = fecha.toLocaleDateString('es-ES', opciones);
+            
+            // Insertar la fecha formateada en el elemento HTML con id 'current-date'
+            document.getElementById('current-date').textContent = fechaFormateada;
+        }
+
+        // ========================================
+        // FUNCIÓN PARA CARGAR NOTICIAS DESDE EL SERVIDOR
+        // ========================================
+        // Esta función hace una petición al servidor para obtener todas las noticias
+        // y las muestra dinámicamente en la página
+        async function cargarNoticias() {
+            try {
+                // Hacer petición GET al endpoint del servidor Node.js
+                // En Docker, nginx hace proxy de estas rutas al backend
+                const respuesta = await fetch("/noticias");
+                
+                // Convertir la respuesta a formato JSON
+                const noticias = await respuesta.json();
+                
+                // Obtener el contenedor donde se mostrarán las noticias
+                const contenedor = document.getElementById("contenedorNoticias");
+                
+                // Limpiar el contenedor antes de agregar nuevas noticias
+                contenedor.innerHTML = "";
+                
+                // Verificar si hay noticias disponibles
+                if (noticias.length === 0) {
+                    // Mostrar mensaje cuando no hay noticias
+                    contenedor.innerHTML = `
+                        <div class="no-news">
+                            <i class="fas fa-newspaper"></i>
+                            <h3>No hay noticias disponibles</h3>
+                            <p>Agrega la primera noticia para comenzar</p>
+                        </div>
+                    `;
+                    return; // Salir de la función si no hay noticias
+                }
+
+                // Iterar sobre cada noticia y crear su elemento HTML
+                noticias.forEach((noticia, index) => {
+                    // La primera noticia (índice 0) será destacada
+                    const esDestacada = index === 0;
+                    
+                    // Crear elemento article para cada noticia
+                    const div = document.createElement("article");
+                    div.classList.add("news-card");
+                    
+                    // Agregar clase 'featured' si es la primera noticia
+                    if (esDestacada) {
+                        div.classList.add("featured");
+                    }
+                    
+                    // Formatear la fecha de la noticia para mostrar
+                    const fechaFormateada = new Date(noticia.fecha).toLocaleDateString('es-ES', {
+                        day: 'numeric',    // Día: 20
+                        month: 'short',    // Mes abreviado: ene
+                        year: 'numeric'    // Año: 2025
+                    });
+                    
+                    // Crear el HTML completo de la noticia
+                    div.innerHTML = `
+                        <div class="news-image">
+                            <img src="/js/${noticia.imagen_url}" alt="${noticia.titulo}" class="news-img">
+                            ${esDestacada ? '<div class="featured-badge">Destacada</div>' : ''}
+                        </div>
+                        <div class="news-content">
+                            <div class="news-meta">
+                                <span class="news-author">
+                                    <i class="fas fa-user"></i>
+                                    ${noticia.autor}
+                                </span>
+                                <span class="news-date">
+                                    <i class="fas fa-calendar"></i>
+                                    ${fechaFormateada}
+                                </span>
+                            </div>
+                            <h3 class="news-title">${noticia.titulo}</h3>
+                            <p class="news-excerpt">${noticia.contenido.length > 150 ? noticia.contenido.substring(0, 150) + '...' : noticia.contenido}</p>
+                            ${noticia.autor_imagen ? `
+                                <div class="news-photographer">
+                                    <i class="fas fa-camera"></i>
+                                    ${noticia.autor_imagen}
+                                </div>
+                            ` : ''}
+                            <div class="news-actions">
+                                <button class="read-more-btn">
+                                    <i class="fas fa-arrow-right"></i>
+                                    Leer más
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    
+                    // Agregar la noticia al contenedor
+                    contenedor.appendChild(div);
+                });
+            } catch (error) {
+                // Manejar errores de conexión o del servidor
+                console.error('Error al cargar noticias:', error);
+                const contenedor = document.getElementById("contenedorNoticias");
+                contenedor.innerHTML = `
+                    <div class="error-news">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h3>Error al cargar noticias</h3>
+                        <p>No se pudo conectar con el servidor</p>
+                    </div>
+                `;
+            }
+        }
+
+        // ========================================
+        // FUNCIÓN PARA INICIALIZAR EL BOTÓN DE BÚSQUEDA
+        // ========================================
+        // Esta función agrega un event listener al botón de búsqueda
+        // Por ahora solo muestra un mensaje, pero se puede expandir en el futuro
+        function initSearch() {
+            // Obtener el botón de búsqueda por su ID
+            const searchBtn = document.getElementById('searchBtn');
+            
+            // Agregar event listener para el evento click
+            searchBtn.addEventListener('click', function() {
+                // Mostrar mensaje temporal (funcionalidad futura)
+                alert('Función de búsqueda próximamente disponible');
+            });
+        }
+
+        // ========================================
+        // INICIALIZACIÓN DE LA PÁGINA
+        // ========================================
+        // Esta función se ejecuta cuando la página termina de cargar
+        // Inicializa todas las funcionalidades necesarias
+        window.onload = function() {
+            // Mostrar la fecha actual en el header
+            mostrarFechaActual();
+            
+            // Cargar las noticias desde el servidor
+            cargarNoticias();
+            
+            // Inicializar el botón de búsqueda
+            initSearch();
+        };
+    </script>
+</body>
+</html>

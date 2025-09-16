@@ -1,0 +1,144 @@
+# ========================================
+# DOCKER COMPOSE - WEXPERT NEWS
+# ========================================
+# Este archivo define 3 servicios que trabajan juntos:
+# 1. DATABASE (MariaDB) - Almacena las noticias
+# 2. BACKEND (Node.js) - API que maneja las noticias
+# 3. FRONTEND (Nginx) - Sirve la página web
+
+services:
+  # ========================================
+  # SERVICIO DE BASE DE DATOS (MariaDB)
+  # ========================================
+  database:
+    image: mariadb:10.9                    # Imagen oficial de MariaDB versión 10.9
+    container_name: noticias_db            # Nombre del contenedor para identificarlo
+    restart: unless-stopped                # Reinicia automáticamente si se detiene (excepto si lo detienes manualmente)
+    
+    # Variables de entorno para configurar la base de datos
+    environment:
+      MYSQL_ROOT_PASSWORD: 1234            # Contraseña del usuario root de MySQL
+      MYSQL_DATABASE: noticias_db          # Nombre de la base de datos que se creará
+      MYSQL_USER: noticias_user            # Usuario adicional para la aplicación
+      MYSQL_PASSWORD: noticias_pass        # Contraseña del usuario de la aplicación
+    
+    # Puerto que se expone al host (tu computadora)
+    ports:
+      - "3306:3306"                        # Puerto 3306 del host -> Puerto 3306 del contenedor
+    
+    # VOLÚMENES - Aquí es donde se almacenan los datos persistentes
+    volumes:
+      # VOLUMEN 1: Datos de la base de datos (PERSISTENTE)
+      # db_data es un volumen nombrado que Docker maneja automáticamente
+      # Se almacena en: /var/lib/mysql (dentro del contenedor)
+      # Propósito: Mantener las noticias aunque reinicies el contenedor
+      - db_data:/var/lib/mysql
+      
+      # VOLUMEN 2: Script de inicialización de la base de datos
+      # Ruta en tu computadora: ./js/database/init.sql
+      # Ruta en el contenedor: /docker-entrypoint-initdb.d/init.sql
+      # Propósito: Ejecutar automáticamente el script SQL cuando se crea la BD por primera vez
+      - ./js/database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    
+    # Red interna para que los servicios se comuniquen entre sí
+    networks:
+      - noticias_network
+
+  # ========================================
+  # SERVICIO BACKEND (Node.js + Express)
+  # ========================================
+  backend:
+    build: ./js                           # Construir la imagen desde el Dockerfile en la carpeta ./js/
+    container_name: noticias_backend       # Nombre del contenedor
+    restart: unless-stopped                # Reinicia automáticamente si se detiene
+    
+    # Puerto que se expone al host (para desarrollo)
+    ports:
+      - "3000:3000"                        # Puerto 3000 del host -> Puerto 3000 del contenedor
+    
+    # Variables de entorno para conectar a la base de datos
+    environment:
+      - DB_HOST=database                   # Nombre del servicio de base de datos (no localhost)
+      - DB_USER=root                       # Usuario de la base de datos
+      - DB_PASSWORD=1234                   # Contraseña de la base de datos
+      - DB_NAME=noticias_db                # Nombre de la base de datos
+    
+    # Dependencias: Este servicio espera a que la base de datos esté lista
+    depends_on:
+      - database
+    
+    # VOLÚMENES - Aquí es donde se almacenan los archivos del backend
+    volumes:
+      # VOLUMEN 1: Imágenes subidas por los usuarios
+      # Ruta en tu computadora: ./js/img
+      # Ruta en el contenedor: /app/img
+      # Propósito: Almacenar las imágenes que suben los usuarios al crear noticias
+      - ./js/img:/app/img
+      
+      # VOLUMEN 2: Archivos estáticos del frontend
+      # Ruta en tu computadora: ./ (carpeta raíz del proyecto)
+      # Ruta en el contenedor: /app/public
+      # Propósito: El backend puede servir archivos estáticos en desarrollo local
+      - ./:/app/public
+    
+    # Red interna para comunicación con otros servicios
+    networks:
+      - noticias_network
+
+  # ========================================
+  # SERVICIO FRONTEND (Nginx)
+  # ========================================
+  frontend:
+    image: nginx:alpine                    # Imagen oficial de Nginx (versión Alpine = más liviana)
+    container_name: noticias_frontend      # Nombre del contenedor
+    restart: unless-stopped                # Reinicia automáticamente si se detiene
+    
+    # Puerto principal de acceso (puerto 80 = puerto por defecto de HTTP)
+    ports:
+      - "80:80"                            # Puerto 80 del host -> Puerto 80 del contenedor
+    
+    # VOLÚMENES - Aquí es donde se almacenan los archivos del frontend
+    volumes:
+      # VOLUMEN 1: Archivos estáticos del frontend (HTML, CSS, JS)
+      # Ruta en tu computadora: ./ (carpeta raíz del proyecto)
+      # Ruta en el contenedor: /usr/share/nginx/html
+      # Propósito: Nginx sirve estos archivos cuando alguien visita la página web
+      - ./:/usr/share/nginx/html
+      
+      # VOLUMEN 2: Configuración personalizada de Nginx
+      # Ruta en tu computadora: ./nginx.conf
+      # Ruta en el contenedor: /etc/nginx/nginx.conf
+      # Propósito: Configurar Nginx para que haga proxy de las rutas API al backend
+      - ./nginx.conf:/etc/nginx/nginx.conf
+    
+    # Dependencias: Este servicio espera a que el backend esté listo
+    depends_on:
+      - backend
+    
+    # Red interna para comunicación con otros servicios
+    networks:
+      - noticias_network
+
+# ========================================
+# VOLÚMENES NOMBRADOS (PERSISTENTES)
+# ========================================
+volumes:
+  # db_data es un volumen que Docker crea y maneja automáticamente
+  # Se almacena en el sistema de archivos de Docker (no en tu proyecto)
+  # Propósito: Mantener los datos de la base de datos aunque elimines los contenedores
+  # Ubicación real: Depende de tu sistema operativo:
+  # - Windows: \\wsl$\docker-desktop-data\version-pack-data\community\docker\volumes\
+  # - Linux: /var/lib/docker/volumes/
+  # - Mac: ~/Library/Containers/com.docker.docker/Data/vms/0/data/
+  db_data:
+
+# ========================================
+# REDES INTERNAS
+# ========================================
+networks:
+  # noticias_network es una red interna que crean los contenedores
+  # Propósito: Permitir que los servicios se comuniquen entre sí usando nombres
+  # Ejemplo: El backend puede conectarse a la BD usando "database:3306"
+  # en lugar de "localhost:3306"
+  noticias_network:
+    driver: bridge                         # Tipo de red (bridge = red interna)

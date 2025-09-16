@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Configuración básica del documento HTML5 -->
+    <meta charset="UTF-8">
+    <!-- Viewport para diseño responsivo en dispositivos móviles -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título específico para el panel de administración -->
+    <title>Administrar Noticias - WEXPERT News</title>
+    <!-- Favicon personalizado con la letra "W" en azul -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%231e3a8a'/><text x='16' y='22' font-family='Arial' font-size='18' font-weight='bold' text-anchor='middle' fill='white'>W</text></svg>">
+    
+    <!-- Preconexión a Google Fonts para optimizar la carga -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Fuentes principales: Inter (sans-serif) y Playfair Display (serif) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS principal del sitio -->
+    <link rel="stylesheet" href="/css/style.css">
+    <!-- CSS específico para el panel de administración -->
+    <link rel="stylesheet" href="/css/cargar-noti.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="header-top">
+                <div class="header-info">
+                    <span class="date-info">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span id="current-date"></span>
+                    </span>
+                    <span class="weather-info">
+                        <i class="fas fa-tools"></i>
+                        <span>Panel de Administración</span>
+                    </span>
+                </div>
+            </div>
+            <div class="header-main">
+                <div class="logo-section">
+                    <h1 class="portal-title">WEXPERT News</h1>
+                    <p class="portal-subtitle">Panel de Administración</p>
+                </div>
+                <div class="header-actions">
+                    <a href="/index.html" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i>
+                        Volver al Portal
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- Main Content -->
+    <main class="admin-main">
+        <div class="admin-container">
+            <div class="admin-header">
+                <h2 class="admin-title">
+                    <i class="fas fa-newspaper"></i>
+                    Administrar Noticias
+                </h2>
+                <p class="admin-subtitle">Gestiona el contenido de tu portal de noticias</p>
+            </div>
+            
+            <div class="admin-content">
+                <div class="form-section">
+                    <div class="form-card">
+                        <h3 class="form-card-title">
+                            <i class="fas fa-edit"></i>
+                            Formulario de Noticias
+                        </h3>
+                        <form id="formNoticia" class="formulario" enctype="multipart/form-data">
+                            <div class="form-group">
+                                <label for="noticiaSeleccionada" class="form-label">
+                                    <i class="fas fa-list"></i>
+                                    Seleccionar Noticia Existente
+                                </label>
+                                <select id="noticiaSeleccionada" class="form-select">
+                                    <option value="">Selecciona una noticia para modificar/eliminar</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="titulo" class="form-label">
+                                    <i class="fas fa-heading"></i>
+                                    Título de la Noticia
+                                </label>
+                                <input type="text" id="titulo" class="form-input" placeholder="Ingresa el título de la noticia" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contenido" class="form-label">
+                                    <i class="fas fa-align-left"></i>
+                                    Contenido
+                                </label>
+                                <textarea id="contenido" class="form-textarea" placeholder="Escribe el contenido de la noticia aquí..." required></textarea>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="autor" class="form-label">
+                                        <i class="fas fa-user"></i>
+                                        Autor
+                                    </label>
+                                    <input type="text" id="autor" class="form-input" placeholder="Nombre del autor" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="autorImagen" class="form-label">
+                                        <i class="fas fa-camera"></i>
+                                        Fotógrafo/Diseñador
+                                    </label>
+                                    <input type="text" id="autorImagen" class="form-input" placeholder="Autor de la imagen">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="imagen" class="form-label">
+                                    <i class="fas fa-image"></i>
+                                    Imagen de la Noticia
+                                </label>
+                                <div class="file-upload">
+                                    <input type="file" id="imagen" class="form-file" accept="image/*">
+                                    <label for="imagen" class="file-upload-label">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <span>Seleccionar imagen</span>
+                                    </label>
+                                </div>
+                                <div class="file-info" id="fileInfo" style="display: none;">
+                                    <i class="fas fa-file-image"></i>
+                                    <span id="fileName"></span>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="actions-section">
+                    <div class="actions-card">
+                        <h3 class="actions-title">
+                            <i class="fas fa-tools"></i>
+                            Acciones
+                        </h3>
+                        <div class="action-buttons">
+                            <button type="submit" form="formNoticia" id="btnPublicar" class="action-btn action-btn-primary">
+                                <i class="fas fa-paper-plane"></i>
+                                <span>Publicar Noticia</span>
+                            </button>
+                            
+                            <button type="button" id="btnModificar" class="action-btn action-btn-warning">
+                                <i class="fas fa-pen"></i>
+                                <span>Modificar</span>
+                            </button>
+                            
+                            <button type="button" id="btnEliminar" class="action-btn action-btn-danger">
+                                <i class="fas fa-trash"></i>
+                                <span>Eliminar</span>
+                            </button>
+                            
+                            <button type="button" id="btnLimpiar" class="action-btn action-btn-secondary">
+                                <i class="fas fa-broom"></i>
+                                <span>Limpiar Formulario</span>
+                            </button>
+                        </div>
+                        
+                        <div class="stats-section">
+                            <h4 class="stats-title">Estadísticas</h4>
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <i class="fas fa-newspaper"></i>
+                                    <span class="stat-number" id="totalNoticias">0</span>
+                                    <span class="stat-label">Noticias</span>
+                                </div>
+                                <div class="stat-item">
+                                    <i class="fas fa-user"></i>
+                                    <span class="stat-number" id="totalAutores">0</span>
+                                    <span class="stat-label">Autores</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3 class="footer-title">WEXPERT News</h3>
+                    <p class="footer-description">
+                        Portal de noticias desarrollado por el equipo de WEXPERT, 
+                        para TP de Programación Web y de DOCKER.
+                    </p>
+                </div>
+                <div class="footer-info">
+                    <div class="developers-info">
+                        <div class="developer">
+                            <i class="fas fa-user-tie"></i>
+                            <span>Agustín Burgos</span>
+                        </div>
+                        <div class="developer">
+                            <i class="fas fa-user-tie"></i>
+                            <p><a href="https://japintos.github.io/porfolio1/" target="_blank" class="contact-link">Julio Pintos</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-info">
+                        <p><a href="https://www.webxpert.com.ar" target="_blank" class="contact-link"><i class="fas fa-globe"></i> www.webxpert.com.ar</a></p>
+                        <p><i class="fas fa-map-marker-alt"></i> Posadas, Misiones</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 WEXPERT News. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // ========================================
+        // FUNCIÓN PARA MOSTRAR LA FECHA ACTUAL
+        // ========================================
+        // Esta función obtiene la fecha actual del sistema y la formatea en español
+        // Es idéntica a la del index.html para mantener consistencia
+        function mostrarFechaActual() {
+            // Crear un objeto Date con la fecha y hora actual
+            const fecha = new Date();
+            
+            // Configurar las opciones de formato para mostrar la fecha en español
+            const opciones = { 
+                weekday: 'long',    // Día de la semana completo (lunes, martes, etc.)
+                year: 'numeric',    // Año en formato numérico (2025)
+                month: 'long',      // Mes completo (enero, febrero, etc.)
+                day: 'numeric'      // Día del mes (1, 2, 3, etc.)
+            };
+            
+            // Formatear la fecha usando el locale español
+            const fechaFormateada = fecha.toLocaleDateString('es-ES', opciones);
+            
+            // Insertar la fecha formateada en el elemento HTML con id 'current-date'
+            document.getElementById('current-date').textContent = fechaFormateada;
+        }
+
+        // ========================================
+        // FUNCIÓN PARA CARGAR NOTICIAS EN EL SELECT
+        // ========================================
+        // Esta función carga todas las noticias desde el servidor y las agrega
+        // al select para permitir seleccionar una noticia existente
+        async function cargarNoticias() {
+            try {
+                // Hacer petición GET al endpoint del servidor Node.js
+                // En Docker, nginx hace proxy de estas rutas al backend
+                const respuesta = await fetch("/noticias");
+                
+                // Verificar si la respuesta es exitosa
+                if (!respuesta.ok) throw new Error("Error al cargar noticias");
+                
+                // Convertir la respuesta a formato JSON
+                const noticias = await respuesta.json();
+                
+                // Obtener el elemento select donde se mostrarán las noticias
+                const selectNoticias = document.getElementById("noticiaSeleccionada");
+                
+                // Limpiar el select y agregar la opción por defecto
+                selectNoticias.innerHTML = '<option value="">Selecciona una noticia para modificar/eliminar</option>';
+                
+                // Iterar sobre cada noticia y crear una opción en el select
+                noticias.forEach(noticia => {
+                    // Crear elemento option para cada noticia
+                    let option = document.createElement("option");
+                    option.value = noticia.id;        // ID de la noticia como valor
+                    option.textContent = noticia.titulo; // Título como texto visible
+                    selectNoticias.appendChild(option); // Agregar al select
+                });
+                
+                // Actualizar las estadísticas con las noticias cargadas
+                actualizarEstadisticas(noticias);
+            } catch (error) {
+                // Manejar errores de conexión o del servidor
+                console.error("Error:", error);
+            }
+        }
+
+        // ========================================
+        // FUNCIÓN PARA ACTUALIZAR ESTADÍSTICAS
+        // ========================================
+        // Esta función calcula y muestra estadísticas básicas del portal
+        function actualizarEstadisticas(noticias) {
+            // Actualizar el contador de noticias totales
+            document.getElementById('totalNoticias').textContent = noticias.length;
+            
+            // Contar autores únicos usando Set para evitar duplicados
+            const autoresUnicos = new Set(noticias.map(noticia => noticia.autor));
+            
+            // Actualizar el contador de autores únicos
+            document.getElementById('totalAutores').textContent = autoresUnicos.size;
+        }
+
+        // ========================================
+        // FUNCIÓN PARA MANEJAR LA SUBIDA DE ARCHIVOS
+        // ========================================
+        // Esta función inicializa la funcionalidad de upload de imágenes
+        // y muestra información del archivo seleccionado
+        function initFileUpload() {
+            // Obtener elementos del DOM relacionados con la subida de archivos
+            const fileInput = document.getElementById('imagen');
+            const fileInfo = document.getElementById('fileInfo');
+            const fileName = document.getElementById('fileName');
+            
+            // Agregar event listener para cuando se selecciona un archivo
+            fileInput.addEventListener('change', function(e) {
+                // Verificar si se seleccionó algún archivo
+                if (e.target.files.length > 0) {
+                    // Obtener el primer archivo seleccionado
+                    const file = e.target.files[0];
+                    
+                    // Mostrar el nombre del archivo
+                    fileName.textContent = file.name;
+                    
+                    // Mostrar la información del archivo
+                    fileInfo.style.display = 'flex';
+                } else {
+                    // Ocultar la información si no hay archivo seleccionado
+                    fileInfo.style.display = 'none';
+                }
+            });
+        }
+
+        // ========================================
+        // FUNCIÓN PARA LIMPIAR EL FORMULARIO
+        // ========================================
+        // Esta función resetea todos los campos del formulario a su estado inicial
+        function limpiarFormulario() {
+            // Resetear todos los campos del formulario
+            document.getElementById('formNoticia').reset();
+            
+            // Ocultar la información del archivo seleccionado
+            document.getElementById('fileInfo').style.display = 'none';
+        }
+
+        // ========================================
+        // FUNCIÓN PARA CARGAR DATOS DE NOTICIA SELECCIONADA
+        // ========================================
+        // Esta función se ejecuta cuando se selecciona una noticia del select
+        // Por ahora solo registra la selección, pero se puede expandir para cargar datos
+        function cargarDatosNoticia() {
+            // Obtener el elemento select de noticias
+            const selectNoticias = document.getElementById("noticiaSeleccionada");
+            
+            // Obtener el ID de la noticia seleccionada
+            const noticiaId = selectNoticias.value;
+            
+            // Verificar si se seleccionó una noticia válida
+            if (noticiaId) {
+                // Por ahora solo registramos la selección en la consola
+                // En el futuro aquí se cargarían los datos de la noticia en el formulario
+                console.log('Noticia seleccionada:', noticiaId);
+            }
+        }
+        // ========================================
+        // EVENT LISTENER PARA EL ENVÍO DEL FORMULARIO
+        // ========================================
+        // Este event listener maneja la creación de nuevas noticias
+        document.getElementById("formNoticia").addEventListener("submit", async function(event) {
+            // Prevenir el comportamiento por defecto del formulario
+            event.preventDefault();
+            
+            // Obtener los valores de todos los campos del formulario
+            const titulo = document.getElementById("titulo").value;
+            const contenido = document.getElementById("contenido").value;
+            const autor = document.getElementById("autor").value;
+            const imagen = document.getElementById("imagen").files[0];
+            const autorImagen = document.getElementById("autorImagen").value;
+            let imagen_url = "";
+            
+            // Si se seleccionó una imagen, subirla primero al servidor
+            if (imagen) {
+                // Crear FormData para enviar el archivo
+                const formData = new FormData();
+                formData.append("imagen", imagen);
+                
+                try {
+                    // Subir la imagen al servidor
+                    // En Docker, nginx hace proxy de estas rutas al backend
+                    const respuestaImagen = await fetch("/upload", {
+                        method: "POST",
+                        body: formData
+                    });
+                    
+                    // Obtener la URL de la imagen subida
+                    const datosImagen = await respuestaImagen.json();
+                    if (datosImagen.imagen_url) imagen_url = datosImagen.imagen_url;
+                } catch (error) {
+                    console.error("Error al subir imagen:", error);
+                    alert("Error al subir la imagen. Inténtalo de nuevo.");
+                    return; // Salir si hay error en la subida
+                }
+            }
+            
+            try {
+                // Crear la noticia en la base de datos
+                // En Docker, nginx hace proxy de estas rutas al backend
+                const respuestaNoticia = await fetch("/agregar", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        titulo,
+                        contenido,
+                        autor,
+                        imagen_url,
+                        autor_imagen: autorImagen
+                    })
+                });
+                
+                // Obtener la respuesta del servidor
+                const resultado = await respuestaNoticia.text();
+                
+                // Mostrar mensaje de éxito
+                alert("¡Noticia publicada exitosamente!");
+                
+                // Recargar la lista de noticias y limpiar el formulario
+                cargarNoticias();
+                limpiarFormulario();
+            } catch (error) {
+                console.error("Error al agregar noticia:", error);
+                alert("Error al publicar la noticia. Inténtalo de nuevo.");
+            }
+        });
+
+        // ========================================
+        // EVENT LISTENERS PARA LOS BOTONES DE ACCIÓN
+        // ========================================
+        
+        // Event listener para el botón de limpiar formulario
+        document.getElementById("btnLimpiar").addEventListener("click", function() {
+            // Pedir confirmación antes de limpiar
+            if (confirm("¿Estás seguro de que quieres limpiar el formulario?")) {
+                limpiarFormulario();
+            }
+        });
+
+        // Event listener para el select de noticias existentes
+        document.getElementById("noticiaSeleccionada").addEventListener("change", cargarDatosNoticia);
+
+        // Event listener para el botón de modificar noticia
+        document.getElementById("btnModificar").addEventListener("click", function() {
+            // Obtener el ID de la noticia seleccionada
+            const noticiaId = document.getElementById("noticiaSeleccionada").value;
+            
+            // Verificar que se haya seleccionado una noticia
+            if (!noticiaId) {
+                alert("Por favor selecciona una noticia para modificar.");
+                return;
+            }
+            
+            // Mostrar mensaje temporal (funcionalidad futura)
+            alert("Función de modificación próximamente disponible.");
+        });
+
+        // Event listener para el botón de eliminar noticia
+        document.getElementById("btnEliminar").addEventListener("click", function() {
+            // Obtener el ID de la noticia seleccionada
+            const noticiaId = document.getElementById("noticiaSeleccionada").value;
+            
+            // Verificar que se haya seleccionado una noticia
+            if (!noticiaId) {
+                alert("Por favor selecciona una noticia para eliminar.");
+                return;
+            }
+            
+            // Pedir confirmación antes de eliminar
+            if (confirm("¿Estás seguro de que quieres eliminar esta noticia?")) {
+                // Mostrar mensaje temporal (funcionalidad futura)
+                alert("Función de eliminación próximamente disponible.");
+            }
+        });
+
+        // ========================================
+        // INICIALIZACIÓN DE LA PÁGINA
+        // ========================================
+        // Esta función se ejecuta cuando la página termina de cargar
+        // Inicializa todas las funcionalidades necesarias
+        window.onload = function() {
+            // Mostrar la fecha actual en el header
+            mostrarFechaActual();
+            
+            // Cargar las noticias existentes en el select
+            cargarNoticias();
+            
+            // Inicializar la funcionalidad de subida de archivos
+            initFileUpload();
+        };
+    </script>
+</body>
+</html>
